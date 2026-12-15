@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env
+.env*
+!.env.example
+.smtp-config.json
+.gemini-config.json
+*.db
+*.db-wal
+*.db-shm
+audio/tmp_*
