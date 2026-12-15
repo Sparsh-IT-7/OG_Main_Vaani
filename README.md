@@ -104,15 +104,22 @@
 - **Capabilities**: Automated Speech-to-Text Transcription & Academic Lecture Summarization
 
 ### Data & Database Architecture
-- **Relational Database (SQL)**: **H2 Embedded SQL Database** / **MySQL** (for relational entity persistence of Users, OTPs, Storage Boxes, and Lecture Recordings)
-- **In-Memory Cache & Runtime Store**: **In-Memory Key-Value Store** (Redis-style in-memory `Map` & `Set` collections for fast session token lookups, OTP TTL tracking, and active runtime state)
-- **Database Entities**:
-  - **Users**: Stores user credentials, SHA-256 hashed passwords, roles (`faculty` / `student`), department info, and verification status.
-  - **Sessions & OTPs**: Manages active Base64URL session tokens, revoked tokens, and 5-minute TTL OTP verification codes.
-  - **Storage Boxes**: Stores dynamic subject/course containers, descriptions, creator metadata, and timestamps.
-  - **Recordings**: Stores lecture metadata, processing status (`DRAFT`, `PROCESSING`, `READY`, `PUBLISHED`), verified transcripts, AI summaries, batch access permissions, analytics counters, and binary audio streams (`BLOB` / `Buffer`).
-- **Client-Side Storage**: Browser `localStorage` for persisting authentication tokens, active user role, and session state.
 
+- Relational Database (SQLite): SQLite is used as the primary relational database for storing and managing application data, including Users, OTPs, Storage Boxes, and Lecture Recordings. It provides lightweight, reliable, and structured data persistence.
+
+- In-Memory Cache & Runtime Store: In-memory JavaScript Map and Set collections are used for temporary runtime data, such as session token lookups, revoked tokens, OTP tracking, and active application state.
+
+- Database Entities:
+
+  - Users: Stores user credentials, SHA-256 hashed passwords, roles (faculty/student), department information, and account verification status.
+
+  - Sessions & OTPs: Manages session tokens, revoked tokens, and temporary OTP verification codes with a 5-minute expiration period.
+
+  - Storage Boxes: Stores subject and course containers, descriptions, creator information, and timestamps.
+
+  - Recordings: Stores lecture details, processing status (DRAFT, PROCESSING, READY, PUBLISHED), verified transcripts, AI-generated summaries, batch access permissions, and analytics information. Audio files are handled using binary data (BLOB/Buffer), where applicable.
+
+- Client-Side Storage: Browser localStorage is used to maintain authentication tokens, active user roles, and session information.
 ---
 
 ## 📂 Project Structure
